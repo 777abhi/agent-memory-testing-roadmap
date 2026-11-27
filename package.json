@@ -1,0 +1,15 @@
+{
+  "name": "agent-memory-testing-roadmap",
+  "private": true,
+  "scripts": {
+    "test": "./run_all.sh",
+    "test:day1": "PYTHONPATH=. python3 -m unittest discover -s day-1-multi-turn-context",
+    "test:day2": "PYTHONPATH=. python3 -m unittest discover -s day-2-model-parameters",
+    "test:day3": "PYTHONPATH=. python3 -m unittest discover -s day-3-memory-lifecycle",
+    "test:day4": "PYTHONPATH=. python3 -m unittest discover -s day-4-session-isolation",
+    "test:day5": "PYTHONPATH=. python3 -m unittest discover -s day-5-memory-poisoning-drift",
+    "test:day6": "PYTHONPATH=. python3 -m unittest discover -s day-6-state-rollback",
+    "test:day7": "PYTHONPATH=. python3 -m unittest discover -s day-7-memory-ci-gate && python3 day-7-memory-ci-gate/gate.py",
+    "gate": "python3 day-7-memory-ci-gate/gate.py"
+  }
+}

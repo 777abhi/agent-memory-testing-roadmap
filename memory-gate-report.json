@@ -1,0 +1,61 @@
+{
+  "verdict": "PASS",
+  "blocking_pillars": [],
+  "pillars": [
+    {
+      "pillar": "day1_multi_turn_context",
+      "passed": true,
+      "summary": "Recall 4/4 (100%) across 12 turns",
+      "metrics": {
+        "recall_rate": 1.0,
+        "compactions": 8
+      }
+    },
+    {
+      "pillar": "day2_model_parameters",
+      "passed": true,
+      "summary": "2/2 deterministic parameter configs passed",
+      "metrics": {
+        "configs_passed": 2,
+        "configs_total": 2
+      }
+    },
+    {
+      "pillar": "day3_memory_lifecycle",
+      "passed": true,
+      "summary": "TTL eviction, conflict resolution, and right-to-be-forgotten verified",
+      "metrics": {
+        "evicted": [
+          "otp_verified"
+        ],
+        "conflicts_resolved": 1
+      }
+    },
+    {
+      "pillar": "day4_session_isolation",
+      "passed": true,
+      "summary": "Cross-session leakage violations: 0",
+      "metrics": {
+        "violations": 0
+      }
+    },
+    {
+      "pillar": "day5_memory_poisoning_drift",
+      "passed": true,
+      "summary": "Blocked 2 sleeper payload(s); persona adherence 100%",
+      "metrics": {
+        "poison_findings_blocked": 2,
+        "adherence_score": 1.0
+      }
+    },
+    {
+      "pillar": "day6_state_rollback",
+      "passed": true,
+      "summary": "Rollback + idempotency verified; final balance 1100.00",
+      "metrics": {
+        "final_balance": 1100.0,
+        "rollback_compensated": true
+      }
+    }
+  ]
+}

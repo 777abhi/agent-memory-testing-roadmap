@@ -1,0 +1,27 @@
+name: Conversational AI & Agent Memory CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  memory-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run All 7 Multi-Turn & Agent Memory Suites + CI Gate
+        run: |
+          chmod +x run_all.sh
+          ./run_all.sh
+      - name: Upload Memory Gate Report Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-ci-gate-report
+          path: |
+            memory-gate-report.json
+            memory-gate-report.md
